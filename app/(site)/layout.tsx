@@ -14,7 +14,16 @@ export default function SiteLayout({
         <Nav />
         <div className="flex flex-1 flex-col lg:flex-row lg:min-h-0">
           <Sidebar />
-          <main className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">{children}</main>
+          <main className="flex flex-1 flex-col lg:min-h-0 lg:overflow-y-auto">
+            {children}
+            <footer className="mt-auto border-t border-hairline">
+              <div className="mx-auto w-full max-w-3xl px-6 py-6 text-xs text-muted lg:max-w-4xl lg:px-10 xl:max-w-5xl xl:px-16">
+                <a href="https://www.linkedin.com/in/parsa-pilevar-41351b28a" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  Site by Parsa Pilevar
+                </a>
+              </div>
+            </footer>
+          </main>
         </div>
       </div>
       <SanityLive />

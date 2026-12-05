@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 export const siteName = "Sarah Rowles EdD"
 
-export const defaultTitle = "Sarah Rowles EdD | Fine art pedagogy researcher"
+export const defaultTitle = "Sarah Rowles EdD | Researcher in fine art pedagogy"
 
 export const siteDescription =
   "Dr Sarah Rowles is a postdoctoral researcher in higher education fine art pedagogy at Uniarts Helsinki, and Founding Director of Q-Art. Her research looks at art education's role in the production of contemporary artists."
@@ -11,7 +11,7 @@ export const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Dr Sarah Rowles, fine art pedagogy researcher",
+  alt: "Dr Sarah Rowles, researcher in fine art pedagogy",
 }
 
 // Next merges metadata shallowly, so a page that sets openGraph.url would otherwise
