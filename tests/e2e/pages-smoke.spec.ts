@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 const siteUrl = process.env.SITE_URL || "https://www.sarahrowlesedd.com"
 
 const pages = [
-  { path: "/", title: /^Sarah Rowles EdD \| Fine art pedagogy researcher$/ },
+  { path: "/", title: /^Sarah Rowles EdD \| Researcher in fine art pedagogy$/ },
   { path: "/q-art", title: /^Q-Art \| Sarah Rowles EdD$/ },
   { path: "/research", title: /^Research \| Sarah Rowles EdD$/ },
   { path: "/work", title: /^Work \| Sarah Rowles EdD$/ },
@@ -15,22 +15,29 @@ test.describe("page smoke tests", () => {
     test(`${path} loads with a 200 response, correct title, and no console errors`, async ({ page }) => {
       const consoleErrors: string[] = []
       page.on("console", (msg) => {
+        if (msg.type() !== "error") return
+        const text = msg.text()
         // dev-only React warning, its own text says it never fires in production
-        if (msg.type() === "error" && !msg.text().startsWith("eval() is not supported in this environment")) {
-          consoleErrors.push(msg.text())
-        }
+        if (text.startsWith("eval() is not supported in this environment")) return
+        // dev-only Vercel Analytics debug script, blocked by the CSP; production loads analytics same-origin
+        if (text.includes("va.vercel-scripts.com")) return
+        consoleErrors.push(text)
       })
       page.on("pageerror", (err) => consoleErrors.push(err.message))
 
       const response = await page.goto(path)
       expect(response?.ok()).toBeTruthy()
       await expect(page).toHaveTitle(title)
+      await expect(page.locator("footer").getByRole("link", { name: "Site by Parsa Pilevar" })).toHaveAttribute(
+        "href",
+        "https://www.linkedin.com/in/parsa-pilevar-41351b28a",
+      )
       expect(consoleErrors, `console errors on ${path}:\n${consoleErrors.join("\n")}`).toEqual([])
     })
   }
 
   for (const { path, title, canonical } of [
-    { path: "/", title: "Sarah Rowles EdD | Fine art pedagogy researcher", canonical: siteUrl },
+    { path: "/", title: "Sarah Rowles EdD | Researcher in fine art pedagogy", canonical: siteUrl },
     { path: "/research", title: "Research | Sarah Rowles EdD", canonical: `${siteUrl}/research` },
   ]) {
     test(`${path} has the expected title and canonical link`, async ({ page }) => {

@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
       >
         <div style={{ width: 96, height: 6, background: "#8E93B3", marginBottom: 48 }} />
         <div style={{ fontSize: 96, lineHeight: 1.1 }}>Dr Sarah Rowles</div>
-        <div style={{ fontSize: 44, marginTop: 24, opacity: 0.85 }}>Fine art pedagogy researcher</div>
+        <div style={{ fontSize: 44, marginTop: 24, opacity: 0.85 }}>Researcher in fine art pedagogy</div>
       </div>
     ),
     { ...size, fonts: [{ name: "Newsreader", data: newsreader, style: "normal", weight: 400 }] },
