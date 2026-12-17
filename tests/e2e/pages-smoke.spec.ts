@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test"
 const siteUrl = process.env.SITE_URL || "https://www.sarahrowlesedd.com"
 
 const pages = [
-  { path: "/", title: /^Sarah Rowles EdD \| Researcher in fine art pedagogy$/ },
+  { path: "/", title: /^Sarah Rowles EdD \| Researcher in Higher Art Education and Pedagogy$/ },
   { path: "/q-art", title: /^Q-Art \| Sarah Rowles EdD$/ },
   { path: "/research", title: /^Research \| Sarah Rowles EdD$/ },
   { path: "/work", title: /^Work \| Sarah Rowles EdD$/ },
@@ -37,7 +37,7 @@ test.describe("page smoke tests", () => {
   }
 
   for (const { path, title, canonical } of [
-    { path: "/", title: "Sarah Rowles EdD | Researcher in fine art pedagogy", canonical: siteUrl },
+    { path: "/", title: "Sarah Rowles EdD | Researcher in Higher Art Education and Pedagogy", canonical: siteUrl },
     { path: "/research", title: "Research | Sarah Rowles EdD", canonical: `${siteUrl}/research` },
   ]) {
     test(`${path} has the expected title and canonical link`, async ({ page }) => {
